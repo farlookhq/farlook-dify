@@ -1,0 +1,22 @@
+identity:
+  author: farlook
+  name: farlook
+  label: {en_US: Farlook, zh_Hans: Farlook}
+  description:
+    en_US: Web search and page extraction with source URLs.
+    zh_Hans: 搜索网页并提取正文和原始链接。
+  icon: farlook.png
+  tags: [search, productivity]
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label: {en_US: Farlook API key, zh_Hans: Farlook API 密钥}
+    help:
+      en_US: Enable search or extract on your workspace key.
+      zh_Hans: 请启用 search 或 extract 权限。
+    url: https://farlook.dev/dashboard/keys
+tools: [tools/search.yaml, tools/extract.yaml]
+extra:
+  python:
+    source: provider/farlook.py
