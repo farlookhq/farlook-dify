@@ -5,22 +5,16 @@
 <p align="center">Find sources in a Dify workflow and pass the selected page to the next node as Markdown.</p>
 
 <p align="center">
-  <strong>Dify plugin</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Dify plugin</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
 
-Build the local plugin with Python 3.12, `uv` and the Dify plugin CLI:
-
-```bash
-uv run --project plugin python -m unittest test_plugin
-mkdir -p dist
-dify plugin package plugin -o dist/farlook.difypkg
-```
+[Download farlook.difypkg](https://github.com/farlookhq/farlook-dify/releases/download/v0.1.0/farlook.difypkg)
 
 In a workspace that allows unsigned local plugins, open **Plugins → Install Plugin →
-Local Package** and select `dist/farlook.difypkg`. Connect a [Farlook key](https://farlook.dev/dashboard/keys)
-with the scopes below. Dify checks the key without spending credits.
+Local Package** and select `farlook.difypkg`. Connect a [Farlook key](https://farlook.dev/dashboard/keys)
+with the scopes your workflow needs. Dify checks the key without spending credits.
 
 ## Try it
 
@@ -30,12 +24,15 @@ with the scopes below. Dify checks the key without spending credits.
 
 ## Web tools
 
+The local plugin includes [21 JSON tools](API.md) and two shortcuts for text
+and citations. The separate `openapi.json` fallback covers search and extraction only.
+
 | Tool | Scope | JSON output |
 | :--- | :--- | :--- |
 | `farlook_search` | `search` | `results` and `request_id` |
 | `farlook_extract` | `extract` | `url`, `title`, `markdown` and `request_id` |
 
-Each tool makes a separate billable request. Both also return text.
+The two shortcuts each make a billable request and return text alongside JSON.
 See [plugin setup and usage](plugin/README.md).
 
 ## HTTP Request node
@@ -58,8 +55,21 @@ Save a search key as a Secret environment variable in Dify. Add an HTTP Request 
 
 Run the node once. Check status_code for 200, then parse body as JSON in a Code node. Keep title and url from each item in results and pass the list to the Answer node. Replace the test query with a workflow input after confirming the mapping.
 
-Use `python3 -m unittest` to check the example body locally. Live requests consume credits.
+Live requests consume credits.
 [API reference](https://farlook.dev/docs/search)
+
+<details>
+<summary><strong>Developer setup and tests</strong></summary>
+
+Build with Python 3.12, `uv` and the Dify plugin CLI:
+
+```bash
+uv run --project plugin --frozen python -m unittest
+mkdir -p dist
+dify plugin package plugin -o dist/farlook.difypkg
+```
+
+</details>
 
 <details>
 <summary><strong>Troubleshooting and privacy</strong></summary>

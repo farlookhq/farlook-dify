@@ -1,22 +1,81 @@
 identity:
   author: farlook
   name: farlook
-  label: {en_US: Farlook, zh_Hans: Farlook}
+  label:
+    en_US: Farlook
+    zh_Hans: Farlook
   description:
-    en_US: Web search and page extraction with source URLs.
-    zh_Hans: 搜索网页并提取正文和原始链接。
+    en_US: Find and archive sources, run jobs and monitor page changes.
+    zh_Hans: 搜索和提取网页、查看历史、管理任务并监控网页变化。
   icon: farlook.png
-  tags: [search, productivity]
+  tags:
+  - search
+  - productivity
 credentials_for_provider:
   api_key:
     type: secret-input
     required: true
-    label: {en_US: Farlook API key, zh_Hans: Farlook API 密钥}
+    label:
+      en_US: Farlook API key
+      zh_Hans: Farlook API 密钥
     help:
-      en_US: Enable search or extract on your workspace key.
-      zh_Hans: 请启用 search 或 extract 权限。
+      en_US: Grant only the scopes required by the selected tools.
+      zh_Hans: 仅授予所选工具需要的权限。
     url: https://farlook.dev/dashboard/keys
-tools: [tools/search.yaml, tools/extract.yaml]
+  allow_writes:
+    type: boolean
+    required: false
+    label:
+      en_US: Allow confirmed job and monitor changes
+      zh_Hans: 允许已确认的任务和监控更改
+  webhook_url:
+    type: secret-input
+    required: false
+    label:
+      en_US: HTTPS webhook URL
+      zh_Hans: 回调网址
+  webhook_secret:
+    type: secret-input
+    required: false
+    label:
+      en_US: Webhook signing secret
+      zh_Hans: 回调签名密钥
+  email:
+    type: secret-input
+    required: false
+    label:
+      en_US: Verified alert email
+      zh_Hans: 已验证的提醒邮箱
+  slack:
+    type: secret-input
+    required: false
+    label:
+      en_US: Slack webhook URL
+      zh_Hans: Slack 回调网址
+tools:
+- tools/search.yaml
+- tools/extract.yaml
+- tools/search_full.yaml
+- tools/extract_full.yaml
+- tools/map.yaml
+- tools/crawl.yaml
+- tools/research.yaml
+- tools/batch_extract.yaml
+- tools/jobs.yaml
+- tools/job.yaml
+- tools/cancel_job.yaml
+- tools/register_webhook.yaml
+- tools/webhook_status.yaml
+- tools/auth_status.yaml
+- tools/usage.yaml
+- tools/logs.yaml
+- tools/create_monitor.yaml
+- tools/monitors.yaml
+- tools/get_monitor.yaml
+- tools/stop_monitor.yaml
+- tools/monitor_history.yaml
+- tools/contents.yaml
+- tools/rewind.yaml
 extra:
   python:
     source: provider/farlook.py

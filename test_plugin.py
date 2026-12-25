@@ -33,6 +33,8 @@ class PluginTest(unittest.TestCase):
             self.send.call_args.kwargs["headers"]["Authorization"], "Bearer test"
         )
         self.result.return_value["scopes"] = ["usage"]
+        FarlookProvider().validate_credentials(self.runtime.credentials)
+        self.result.return_value["authenticated"] = False
         with self.assertRaises(ToolProviderCredentialValidationError):
             FarlookProvider().validate_credentials(self.runtime.credentials)
 

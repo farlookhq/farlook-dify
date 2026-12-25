@@ -4,8 +4,8 @@ author: farlook
 name: farlook
 label: {en_US: Farlook, zh_Hans: Farlook}
 description:
-  en_US: Search the web and read public pages as Markdown with Farlook.
-  zh_Hans: 使用 Farlook 搜索网页并提取 Markdown 正文。
+  en_US: Find and archive sources, run jobs and monitor page changes.
+  zh_Hans: 搜索和提取网页、查看历史、管理任务并监控网页变化。
 icon: farlook.png
 tags: [search, productivity]
 resource:
