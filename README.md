@@ -5,12 +5,12 @@
 <p align="center">Find sources in a Dify workflow and pass the selected page to the next node as Markdown.</p>
 
 <p align="center">
-  <strong>Dify plugin</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Dify plugin</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="API.md">27 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
 
-[Download farlook.difypkg](https://github.com/farlookhq/farlook-dify/releases/download/v0.1.0/farlook.difypkg)
+[Download farlook.difypkg](https://github.com/farlookhq/farlook-dify/releases/download/v0.2.0/farlook.difypkg)
 
 In a workspace that allows unsigned local plugins, open **Plugins → Install Plugin →
 Local Package** and select `farlook.difypkg`. Connect a [Farlook key](https://farlook.dev/dashboard/keys)
@@ -24,8 +24,10 @@ with the scopes your workflow needs. Dify checks the key without spending credit
 
 ## Web tools
 
-The local plugin includes [21 JSON tools](API.md) and two shortcuts for text
-and citations. The separate `openapi.json` fallback covers search and extraction only.
+The local plugin includes [27 JSON tools](API.md) and two shortcuts for text
+and citations. The separate `openapi.json` fallback covers search, extraction and Data.
+For a Data call in the plugin, enter `platform`, `method` and `params_json`.
+In the OpenAPI fallback, send the fields from `input_schema` as the JSON body.
 
 | Tool | Scope | JSON output |
 | :--- | :--- | :--- |

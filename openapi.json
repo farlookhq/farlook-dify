@@ -89,6 +89,336 @@
           }
         }
       }
+    },
+    "/v1/data/{platform}/{method}": {
+      "post": {
+        "operationId": "data_call",
+        "summary": "Call one available Data method",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+            },
+            "description": "Use a unique key per logical operation and reuse it for retries with identical input.",
+            "required": false
+          },
+          {
+            "name": "platform",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Platform identifier, e.g. twitter.",
+            "required": true
+          },
+          {
+            "name": "method",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Method identifier, e.g. profile.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Data response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Fields from the selected method input_schema. May spend credits.",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data/categories": {
+      "get": {
+        "operationId": "data_categories",
+        "summary": "Read Data categories",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog category.",
+            "required": false
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog platform.",
+            "required": false
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog q.",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Catalog limit.",
+            "required": false
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog cursor.",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Data response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data/platforms": {
+      "get": {
+        "operationId": "data_platforms",
+        "summary": "Read Data platforms",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog category.",
+            "required": false
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog platform.",
+            "required": false
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog q.",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Catalog limit.",
+            "required": false
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog cursor.",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Data response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data/platforms/{platform}": {
+      "get": {
+        "operationId": "data_platform",
+        "summary": "Read Data platform",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Platform identifier.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Data response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data/methods": {
+      "get": {
+        "operationId": "data_methods",
+        "summary": "Read Data methods",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog category.",
+            "required": false
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog platform.",
+            "required": false
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog q.",
+            "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Catalog limit.",
+            "required": false
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog cursor.",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Data response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data/methods/{platform}/{method}": {
+      "get": {
+        "operationId": "data_method",
+        "summary": "Read Data method",
+        "parameters": [
+          {
+            "name": "platform",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Platform identifier.",
+            "required": true
+          },
+          {
+            "name": "method",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Method identifier.",
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Data response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "security": [

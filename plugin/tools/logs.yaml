@@ -39,9 +39,9 @@ parameters:
     en_US: Operation
   human_description:
     en_US: 'Operation Choices: search_basic, search_advanced, extract, map, crawl,
-      research, batch_extract, website_to_markdown, ai_readiness, rewind, contents.'
+      research, batch_extract, website_to_markdown, ai_readiness, social, data, rewind, contents.'
   llm_description: 'Operation Choices: search_basic, search_advanced, extract, map,
-    crawl, research, batch_extract, website_to_markdown, ai_readiness, rewind, contents.'
+    crawl, research, batch_extract, website_to_markdown, ai_readiness, social, data, rewind, contents.'
 - name: status_code
   type: number
   required: false

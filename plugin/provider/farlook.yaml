@@ -75,6 +75,12 @@ tools:
 - tools/stop_monitor.yaml
 - tools/monitor_history.yaml
 - tools/contents.yaml
+- tools/data_categories.yaml
+- tools/data_platforms.yaml
+- tools/data_methods.yaml
+- tools/data_platform.yaml
+- tools/data_method.yaml
+- tools/data_call.yaml
 - tools/rewind.yaml
 extra:
   python:

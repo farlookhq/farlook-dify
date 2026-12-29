@@ -65,7 +65,7 @@ class ApiTests(unittest.TestCase):
                 result = list(cls(runtime, None).invoke(args))
                 self.assertEqual(result[0].message.json_object, {"marker": k})
                 check(self, send.call_args, case)
-        self.assertEqual(send.call_count, 21)
+        self.assertEqual(send.call_count, 27)
 
     def test_guards(self):
         for key in api.WRITES:
@@ -80,6 +80,8 @@ class ApiTests(unittest.TestCase):
         for key, args in [
             ("batch_extract", {"urls": [url, url]}),
             ("job", {"job_id": "../usage"}),
+            ("data_method", {"platform": "../usage", "method": "item"}),
+            ("data_call", {"platform": "store", "method": "item", "params_json": "[]"}),
             ("create_monitor", {"url": url, "interval_seconds": 60, "confirm": True}),
             ("get_monitor", {"monitor_id": "wrong"}),
             ("logs", {"cursor": "0"}),

@@ -42,6 +42,17 @@ Configure webhook and alert destinations in provider credentials only.
 | `farlook_monitor_history` | `GET /v1/monitors/{id}/history` | `extract` | Get monitor history |
 | `farlook_contents` | `POST /v1/contents` | `extract` | Read archived pages |
 | `farlook_rewind` | `POST /v1/rewind` | `extract` | Rewind a page |
+| `farlook_data_categories` | `GET /v1/data/categories` | Data | List categories |
+| `farlook_data_platforms` | `GET /v1/data/platforms` | Data | List platforms |
+| `farlook_data_platform` | `GET /v1/data/platforms/{platform}` | Data | Inspect a platform |
+| `farlook_data_methods` | `GET /v1/data/methods` | Data | List methods |
+| `farlook_data_method` | `GET /v1/data/methods/{platform}/{method}` | Data | Inspect a method |
+| `farlook_data_call` | `POST /v1/data/{platform}/{method}` | Method scope | Read one page |
+
+Catalog reads are free. A key with `social` sees Social methods. Check `available`,
+`scope`, `price` and `input_schema` in the method detail. Supply `params_json` as
+a JSON object string. Each page may spend credits. Keep the same inputs and add
+`cursor` from `pagination.next_cursor` for another page.
 
 ## Background work
 
